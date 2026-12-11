@@ -1,0 +1,17 @@
+{
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "creators": [
+  {"name": "Gowda, Nathan Orlando", "affiliation": "Universitas Padjadjaran", "orcid": "0009-0008-6953-8905"}
+ ],
+ "license": "CC-BY-4.0",
+ "access_right": "open",
+ "title": "An upper bound for the Mostar index and a conjecture of Henning, Pardey, Rautenbach and Werner",
+ "description": "<p>For every connected graph G with n vertices and m edges, Mo(G) &le; nm &minus; min<sub>x</sub> &sigma;(x), where &sigma;(x) is the sum of the distances from x. For maximum degree at most &Delta; this gives Mo(G) &le; (&Delta;/2)n<sup>2</sup> &minus; (1&minus;o(1)) n log<sub>&Delta;&minus;1</sub> n for every order n, which proves the missing upper bound in the conjecture of Henning, Pardey, Rautenbach and Werner (Discrete Optimization 2024, doi:10.1016/j.disopt.2024.100861) that the maximum Mostar index is (&Delta;/2)n<sup>2</sup> &minus; &Theta;(n log n); together with their construction this settles the order of the correction term at the orders their construction covers. The lower bound for every order n is not proved here. The sharper inequality Mo(G) &le; nm &minus; 2 min &sigma; (equality for trees) is stated as a conjecture, supported by an exhaustive check of all connected graphs with at most 9 vertices. The algebraic core of the proof is checked with Lean 4.</p><p>Computations and drafting were assisted by an AI system; all results were checked as described in the paper.</p>",
+ "keywords": ["Mostar index", "maximum degree", "transmission", "extremal graph theory", "Lean 4"],
+ "related_identifiers": [
+  {"identifier": "10.1016/j.disopt.2024.100861", "relation": "references", "resource_type": "publication-article", "scheme": "doi"},
+  {"identifier": "arXiv:2306.09089", "relation": "references", "resource_type": "publication-preprint", "scheme": "arxiv"}
+ ],
+ "version": "1.0"
+}

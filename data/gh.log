@@ -1,0 +1,14 @@
+D=3 H=3 n=30 regular=True S=718 sigma_min=83 S/sigma_min=8.651 sigma_min/(n log n)=0.564 S/(n log n)=4.877
+D=3 H=4 n=62 regular=True S=1950 sigma_min=227 S/sigma_min=8.590 sigma_min/(n log n)=0.615 S/(n log n)=5.282
+D=3 H=5 n=126 regular=True S=5022 sigma_min=579 S/sigma_min=8.674 sigma_min/(n log n)=0.659 S/(n log n)=5.712
+D=3 H=6 n=254 regular=True S=12222 sigma_min=1411 S/sigma_min=8.662 sigma_min/(n log n)=0.695 S/(n log n)=6.023
+D=3 H=7 n=510 regular=True S=28958 sigma_min=3331 S/sigma_min=8.693 sigma_min/(n log n)=0.726 S/(n log n)=6.313
+D=3 H=8 n=1022 regular=True S=66814 sigma_min=7683 S/sigma_min=8.696 sigma_min/(n log n)=0.752 S/(n log n)=6.539
+D=3 H=9 n=2046 regular=True S=151646 sigma_min=17411 S/sigma_min=8.710 sigma_min/(n log n)=0.774 S/(n log n)=6.739
+D=4 H=3 n=80 regular=True S=3880 sigma_min=244 S/sigma_min=15.902 sigma_min/(n log n)=0.765 S/(n log n)=12.159
+D=4 H=4 n=242 regular=True S=15752 sigma_min=973 S/sigma_min=16.189 sigma_min/(n log n)=0.805 S/(n log n)=13.028
+D=4 H=5 n=728 regular=True S=59768 sigma_min=3646 S/sigma_min=16.393 sigma_min/(n log n)=0.835 S/(n log n)=13.686
+D=4 H=6 n=2186 regular=True S=216752 sigma_min=13123 S/sigma_min=16.517 sigma_min/(n log n)=0.858 S/(n log n)=14.166
+D=5 H=3 n=170 regular=True S=13978 sigma_min=541 S/sigma_min=25.837 sigma_min/(n log n)=0.859 S/(n log n)=22.194
+D=5 H=4 n=682 regular=True S=75914 sigma_min=2845 S/sigma_min=26.683 sigma_min/(n log n)=0.886 S/(n log n)=23.649
+D=5 H=5 n=2730 regular=True S=383850 sigma_min=14109 S/sigma_min=27.206 sigma_min/(n log n)=0.906 S/(n log n)=24.636

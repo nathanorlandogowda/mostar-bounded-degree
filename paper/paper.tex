@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Mo}{\mathrm{Mo}}
+\newcommand{\sg}{\sigma}
+
+\title{An upper bound for the Mostar index and\\ a conjecture of Henning, Pardey, Rautenbach and Werner}
+\author{Nathan Orlando Gowda\\ \small Universitas Padjadjaran, Indonesia}
+\date{DRAFT of 12 December 2026 (not submitted)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a graph $G$ of order $n$ the Mostar index is $\Mo(G)=\sum_{uv\in E(G)}|n_u(uv)-n_v(uv)|$, where $n_u(uv)$ is the number of vertices strictly closer to $u$ than to $v$. We prove that every connected graph $G$ with $m$ edges satisfies $\Mo(G)\le nm-\min_{x}\sigma(x)$, where $\sigma(x)$ is the sum of the distances from $x$ to all vertices. For graphs of maximum degree at most $\Delta$ this gives $\Mo(G)\le \frac{\Delta}{2}n^2-(1-o(1))\,n\log_{\Delta-1}n$ for every order $n$. Henning, Pardey, Rautenbach and Werner (Discrete Optim.\ 2024) proved the weaker saving $\Omega(n\log\log n)$, constructed regular graphs of arbitrarily large order with saving $O(n\log n)$, and conjectured that the true saving is $\Theta(n\log n)$. Our bound proves the missing half of their conjecture, so that their construction is optimal up to the constant. Computer experiments on all connected graphs with at most nine vertices suggest that the bound can be improved to $\Mo(G)\le nm-2\min_x\sigma(x)$, which would be an equality for every tree; we state this as a conjecture.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Mostar index; transmission; maximum degree; extremal graph theory.\quad \textbf{MSC 2020:} 05C09, 05C35, 05C12.
+
+\section{Introduction}
+All graphs are finite and simple. For vertices $u,w$ of a connected graph $G$ let $d(u,w)$ be their distance. For an edge $uv$ of a graph of order $n$ let
+\[ n_u(uv)=|\{w:d(w,u)<d(w,v)\}|,\qquad n_v(uv)=|\{w:d(w,v)<d(w,u)\}|,\]
+and let $t(uv)$ be the number of vertices $w$ with $d(w,u)=d(w,v)$ (including, if $G$ is disconnected, all vertices outside the component of $uv$). The \emph{Mostar index} of Do\v{s}li\'c, Martinjak, \v{S}krekovski, Tipuri\'c Spu\v{z}evi\'c and Zubac is
+\[ \Mo(G)=\sum_{uv\in E(G)}|n_u(uv)-n_v(uv)|. \]
+Since $|n_u-n_v|\le n-2$ for every edge, a graph with $m$ edges has $\Mo(G)\le m(n-2)$, and so $\Mo(G)\le \frac{\Delta}{2}n(n-2)$ if the maximum degree is at most $\Delta$.
+
+Henning, Pardey, Rautenbach and Werner \cite{HPRW} studied how close $\Mo$ can come to this trivial bound. For fixed $\Delta\ge 3$ they proved that there are $\Delta$-regular graphs of arbitrarily large order $n$ with $\Mo(G)\ge\frac{\Delta}{2}n^2-c'_\Delta\, n\log n$ \cite[Theorem~1]{HPRW}, and that every graph of order $n$ and maximum degree at most $\Delta$ satisfies $\Mo(G)\le \frac\Delta2 n^2-(1-o(1))c_\Delta\, n\log\log n$ \cite[Theorem~2]{HPRW}. They conjectured that the maximum is $\frac\Delta2n^2-\Theta(n\log n)$. The following theorem settles the missing upper bound.
+
+\begin{theorem}\label{thm:main}
+Let $G$ be a connected graph with $n$ vertices and $m$ edges, and for a vertex $x$ let $\sigma(x)=\sum_{w}d(x,w)$. Then
+\[ \Mo(G)\le nm-\min_{x\in V(G)}\sigma(x). \]
+\end{theorem}
+
+\begin{corollary}\label{cor:degree}
+Let $\Delta\ge3$ and let $G$ be a graph of order $n$ and maximum degree at most $\Delta$. Then
+\[ \Mo(G)\le \frac{\Delta}{2}n^2-(1-o(1))\,n\log_{\Delta-1}n, \]
+where the $o(1)$ term depends only on $n$ (and $\Delta$) and tends to $0$.
+\end{corollary}
+
+Together with \cite[Theorem~1]{HPRW} this gives the following.
+
+\begin{corollary}\label{cor:conj}
+For fixed $\Delta\ge3$, every graph of order $n$ and maximum degree at most $\Delta$ has $\Mo(G)\le\frac\Delta2n^2-\Omega(n\log n)$, and for infinitely many $n$ (the orders of the graphs in \cite[Theorem~1]{HPRW}) the maximum of $\Mo$ over such graphs is $\frac\Delta2n^2-\Theta(n\log n)$.
+\end{corollary}
+
+Corollary~\ref{cor:conj} proves the conjecture of \cite{HPRW} for these orders. We do not extend their construction to every order $n$; so for orders not covered by \cite[Theorem~1]{HPRW} only the upper bound is established here.
+
+\section{Proof of Theorem~\ref{thm:main}}
+Throughout, $G$ is connected, $n=|V(G)|$, $m=|E(G)|$. For an edge $uv$ write $n_u,n_v,t$ for $n_u(uv),n_v(uv),t(uv)$; so $n_u+n_v+t=n$.
+
+\begin{lemma}\label{lem:sigma}
+For every edge $uv$ we have $\sigma(v)-\sigma(u)=n_u-n_v$. Consequently $|n_u-n_v|=|\sigma(u)-\sigma(v)|$.
+\end{lemma}
+\begin{proof}
+Adjacent vertices satisfy $|d(w,u)-d(w,v)|\le1$ for all $w$. Hence $d(w,v)-d(w,u)$ equals $1$ if $w$ is closer to $u$, $-1$ if $w$ is closer to $v$, and $0$ otherwise. Summing over $w$ gives the claim.
+\end{proof}
+
+For an edge $e=uv$ put $\delta(e)=n-|n_u-n_v|$. Then $\delta(e)\ge0$, and
+\begin{equation}\label{eq:mo}
+\Mo(G)=nm-S,\qquad S:=\sum_{e\in E(G)}\delta(e).
+\end{equation}
+So Theorem~\ref{thm:main} is equivalent to $S\ge\sigma_{\min}:=\min_x\sigma(x)$.
+
+Fix a vertex $r$ with $\sigma(r)=\sigma_{\min}$ and a breadth-first search tree $T$ of $G$ with root $r$. For $x\ne r$ let $p(x)$ be the parent of $x$ in $T$, let $T_x$ be the set of descendants of $x$ in $T$ (including $x$), and put $\tau_x=|T_x|$.
+
+\begin{lemma}\label{lem:subtree}
+Let $x\ne r$ and $p=p(x)$. Then
+\begin{enumerate}
+\item[(a)] every $w\in T_x$ satisfies $d(w,x)<d(w,p)$; hence $n_x(xp)\ge\tau_x$;
+\item[(b)] $D_x:=\sigma(x)-\sigma(p)\le n-2\tau_x$; so if $D_x>0$ then $\delta(xp)=n-D_x\ge2\tau_x$;
+\item[(c)] $\tau_x\le n/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $w\in T_x$. The path in $T$ from $r$ to $w$ passes through $p$ and $x$ and is a shortest path, so $d(w,x)\le d(r,w)-d(r,x)$. By the triangle inequality $d(w,p)\ge d(r,w)-d(r,p)=d(r,w)-d(r,x)+1$. Hence $d(w,x)<d(w,p)$.
+
+(b) By Lemma~\ref{lem:sigma}, $D_x=n_p-n_x$ where $n_p=n_p(xp)$ and $n_x=n_x(xp)$. By (a), $n_x\ge\tau_x$, and $n_p\le n-n_x\le n-\tau_x$. Hence $D_x\le n-2\tau_x$. If $D_x>0$ then $|n_x-n_p|=D_x$ and $\delta(xp)=n-D_x\ge 2\tau_x$.
+
+(c) Let $a$ be the child of $r$ with $x\in T_a$, so $\tau_x\le\tau_a$. As $\sigma(a)\ge\sigma(r)$, Lemma~\ref{lem:sigma} gives $n_r(ar)-n_a(ar)=\sigma(a)-\sigma(r)\ge0$, so $n_a\le n_r$ and $2n_a\le n_a+n_r\le n$. By (a), $\tau_a\le n_a\le n/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Each vertex $w$ lies in $T_x$ exactly for the vertices $x\ne r$ on the tree path from $r$ to $w$, so
+\begin{equation}\label{eq:sumtau}
+\sum_{x\ne r}\tau_x=\sum_w d(r,w)=\sigma(r),
+\end{equation}
+and, telescoping $\sigma(x)-\sigma(p(x))$ along that path,
+\begin{equation}\label{eq:tele}
+\sum_{x\ne r}\tau_xD_x=\sum_{w}\bigl(\sigma(w)-\sigma(r)\bigr)\ge0 .
+\end{equation}
+Let $X^+=\{x\ne r: D_x>0\}$ and $X^-=\{x\ne r:D_x\le0\}$, let $P=\sum_{x\in X^+}\tau_x$, $N=\sum_{x\in X^-}\tau_x$, so $P+N=\sigma(r)$ by \eqref{eq:sumtau}, and write $\delta_x=\delta(x\,p(x))$ and $\Delta^-=\sum_{x\in X^-}\delta_x$.
+
+For $x\in X^+$ we have $D_x=n-\delta_x\le n$, and for $x\in X^-$ we have $-D_x=|D_x|=n-\delta_x$. Using $\delta_x\ge0$ and Lemma~\ref{lem:subtree}(c),
+\[\sum_{x\in X^+}\tau_xD_x\le nP,\qquad \sum_{x\in X^-}\tau_x|D_x|=nN-\sum_{x\in X^-}\tau_x\delta_x\ge nN-\tfrac n2\Delta^- .\]
+By \eqref{eq:tele}, $\sum_{X^+}\tau_xD_x\ge\sum_{X^-}\tau_x|D_x|$, hence $nP\ge nN-\frac n2\Delta^-$, i.e. $2P\ge (P+N)-\frac12\Delta^-=\sigma(r)-\frac12\Delta^-$.
+By Lemma~\ref{lem:subtree}(b), $\delta_x\ge2\tau_x$ for $x\in X^+$. Since $\delta(e)\ge0$ for the non-tree edges,
+\[ S\ \ge\ \sum_{x\in X^+}\delta_x+\Delta^-\ \ge\ 2P+\Delta^-\ \ge\ \sigma(r)-\tfrac12\Delta^-+\Delta^-\ \ge\ \sigma(r).\]
+By \eqref{eq:mo}, $\Mo(G)=nm-S\le nm-\sigma(r)$.
+\end{proof}
+
+\section{Bounded maximum degree: proof of Corollary~\ref{cor:degree}}
+Let $\Delta\ge3$, $L=\log_{\Delta-1}n$.
+
+\begin{lemma}\label{lem:moore}
+Let $G$ be connected of maximum degree at most $\Delta$ and $x$ a vertex. For every integer $j\ge0$, $\sigma(x)\ge (j+1)\bigl(n-3(\Delta-1)^j\bigr)$.
+\end{lemma}
+\begin{proof}
+At most $1+\Delta\sum_{i=0}^{j-1}(\Delta-1)^i=1+\Delta\frac{(\Delta-1)^j-1}{\Delta-2}\le 3(\Delta-1)^j$ vertices lie within distance $j$ of $x$ (as $\Delta/(\Delta-2)\le3$). All others have distance at least $j+1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:degree}]
+\emph{Connected case.} Let $G$ be connected of order $n$, so $m\le\Delta n/2$. Choose $j=\lfloor\log_{\Delta-1}(n/(3\ln n))\rfloor$ (for $n\ge 3$), so that $3(\Delta-1)^j\le n/\ln n$. By Lemma~\ref{lem:moore}, $\sigma(x)\ge (j+1)\,n(1-1/\ln n)\ge n\log_{\Delta-1}\!\bigl(n/(3\ln n)\bigr)(1-1/\ln n)=(1-o(1))\,nL$ for every $x$. Theorem~\ref{thm:main} gives $\Mo(G)\le\frac\Delta2n^2-(1-o(1))nL$.
+
+\emph{General case.} Let $C_1,\dots,C_k$ be the components, $n_i=|C_i|$, $n_1\ge n_2\ge\cdots$. Vertices outside a component are equidistant (at distance $\infty$) from the ends of an edge of that component, so $\Mo(G)=\sum_i\Mo(C_i)\le\frac\Delta2\sum_in_i^2-\sum_i\sigma_{\min}(C_i)$ by Theorem~\ref{thm:main}. If $n_1\le n-L$, then $\sum n_i^2\le n\,n_1\le n^2-nL$ and $\Mo(G)\le\frac\Delta2n^2-\frac\Delta2nL\le\frac\Delta2n^2-nL$. If $n_1>n-L$, then $\sum_{i\ge2}n_i^2\le L^2$, and the connected case applied to $C_1$ (with $n_1\ge n-L$, so $n_1L_1=(1-o(1))nL$ where $L_1=\log_{\Delta-1}n_1$) gives $\Mo(G)\le\frac\Delta2n^2-(1-o(1))nL+\frac\Delta2L^2$, and $L^2=o(nL)$.
+\end{proof}
+
+\section{Remarks and a conjecture}
+\begin{remark}[Trees]
+For a tree $T$ every edge has $t=0$ and $\delta(e)=2\min(n_u,n_v)$, and $\sum_e\min(n_u,n_v)=\min_x\sigma(x)$ (the sum of the distances to a centroid). Hence $\Mo(T)=n(n-1)-2\min_x\sigma(x)$ for every tree $T$ of order $n$. So the constant $1$ in Theorem~\ref{thm:main} cannot be replaced by anything larger than $2$.
+\end{remark}
+
+\begin{conjecture}\label{conj:two}
+Every connected graph $G$ with $n$ vertices and $m$ edges satisfies $\Mo(G)\le nm-2\min_x\sigma(x)$, with equality for all trees.
+\end{conjecture}
+
+\noindent\textbf{Computational evidence (COMPUTED, not proved).} We checked Conjecture~\ref{conj:two} on all connected graphs with at most $9$ vertices (generated with \texttt{geng}); the smallest value of $\bigl(nm-\Mo(G)\bigr)/\min_x\sigma(x)$ is exactly $2$ (attained by trees), on about $2.7\times10^5$ graphs. It also held on $6\times10^4$ random connected graphs of order up to $36$, and a hill-climbing search for a counterexample on graphs of order $10$ to $24$ never went below $2$. Theorem~\ref{thm:main} itself was additionally checked on about $1.9\times10^6$ graphs, together with each intermediate inequality of its proof. If Conjecture~\ref{conj:two} holds, the constant $1-o(1)$ in Corollary~\ref{cor:degree} improves to $2-o(1)$. For our reconstruction of the graphs $G_H$ of \cite[Theorem~1]{HPRW} (regular, with the orders stated there) we computed $(nm-\Mo)/\min_x\sigma\approx 8.7,\ 16.5,\ 27$ for $\Delta=3,4,5$ (largest orders $2046,2186,2730$), so the exact constant in front of $n\log_{\Delta-1}n$ is still open.
+
+\section*{Declaration of AI use}
+During the preparation of this work the author used Claude (Anthropic) to search the literature, to test inequalities by computer and to draft the text. The author reviewed and edited the content and takes full responsibility for it.
+
+\begin{thebibliography}{9}
+\bibitem{HPRW} M.~A.~Henning, J.~Pardey, D.~Rautenbach, F.~Werner, Mostar index and bounded maximum degree, \emph{Discrete Optimization} 2024, \texttt{doi:10.1016/j.disopt.2024.100861}; arXiv:2306.09089.
+\bibitem{DMSTZ} T.~Do\v{s}li\'c, I.~Martinjak, R.~\v{S}krekovski, S.~Tipuri\'c Spu\v{z}evi\'c, I.~Zubac, Mostar index, \emph{J.\ Math.\ Chem.} 56 (2018) 2995--3013.
+\end{thebibliography}
+\end{document}
