@@ -8,10 +8,11 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\emergencystretch=3em
 \newcommand{\Mo}{\mathrm{Mo}}
 \newcommand{\sg}{\sigma}
 
-\title{An upper bound for the Mostar index and\\ a conjecture of Henning, Pardey, Rautenbach and Werner}
+\title{The maximum Mostar index of graphs of bounded degree:\\ proof of a conjecture of Henning, Pardey, Rautenbach and Werner}
 \author{Nathan Orlando Gowda\\ \small Universitas Padjadjaran, Indonesia}
 \date{DRAFT of 12 December 2026 (not submitted)}
 
@@ -19,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-For a graph $G$ of order $n$ the Mostar index is $\Mo(G)=\sum_{uv\in E(G)}|n_u(uv)-n_v(uv)|$, where $n_u(uv)$ is the number of vertices strictly closer to $u$ than to $v$. We prove that every connected graph $G$ with $m$ edges satisfies $\Mo(G)\le nm-\min_{x}\sigma(x)$, where $\sigma(x)$ is the sum of the distances from $x$ to all vertices. For graphs of maximum degree at most $\Delta$ this gives $\Mo(G)\le \frac{\Delta}{2}n^2-(1-o(1))\,n\log_{\Delta-1}n$ for every order $n$. Henning, Pardey, Rautenbach and Werner (Discrete Optim.\ 2024) proved the weaker saving $\Omega(n\log\log n)$, constructed regular graphs of arbitrarily large order with saving $O(n\log n)$, and conjectured that the true saving is $\Theta(n\log n)$. Our bound proves the missing half of their conjecture, so that their construction is optimal up to the constant. Computer experiments on all connected graphs with at most nine vertices suggest that the bound can be improved to $\Mo(G)\le nm-2\min_x\sigma(x)$, which would be an equality for every tree; we state this as a conjecture.
+For a graph $G$ of order $n$ the Mostar index is $\Mo(G)=\sum_{uv\in E(G)}|n_u(uv)-n_v(uv)|$, where $n_u(uv)$ is the number of vertices strictly closer to $u$ than to $v$. We prove that every connected graph $G$ with $m$ edges satisfies $\Mo(G)\le nm-\min_{x}\sigma(x)$, where $\sigma(x)$ is the sum of the distances from $x$ to all vertices. For graphs of maximum degree at most $\Delta$ this gives $\Mo(G)\le \frac{\Delta}{2}n^2-(1-o(1))\,n\log_{\Delta-1}n$ for every order $n$. Henning, Pardey, Rautenbach and Werner (Discrete Optim.\ 2024) proved the weaker saving $\Omega(n\log\log n)$, constructed regular graphs of infinitely many orders with saving $O(n\log n)$, and conjectured that the true saving is $\Theta(n\log n)$. We also give, for every $\Delta\ge3$ and every order $n\ge2\Delta$, a graph of maximum degree at most $\Delta$ with $\Mo(G)\ge\frac{\Delta}{2}n^2-O_\Delta(n\log n)$. Together the two bounds prove their conjecture for every order. Computer experiments on all connected graphs with at most nine vertices suggest that the upper bound can be improved to $\Mo(G)\le nm-2\min_x\sigma(x)$, which would be an equality for every tree; we state this as a conjecture.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Mostar index; transmission; maximum degree; extremal graph theory.\quad \textbf{MSC 2020:} 05C09, 05C35, 05C12.
@@ -44,13 +45,18 @@ Let $\Delta\ge3$ and let $G$ be a graph of order $n$ and maximum degree at most 
 where the $o(1)$ term depends only on $n$ (and $\Delta$) and tends to $0$.
 \end{corollary}
 
-Together with \cite[Theorem~1]{HPRW} this gives the following.
+Our second result is a matching construction at every order.
+
+\begin{theorem}\label{thm:lower}
+For every $\Delta\ge3$ there is a constant $C_\Delta$ such that for every $n\ge2\Delta$ there is a connected bipartite graph $G$ of order $n$ and maximum degree at most $\Delta$ with
+\[ \Mo(G)\ge\frac{\Delta}{2}n^2-C_\Delta\,n\log_{\Delta-1}n. \]
+\end{theorem}
 
 \begin{corollary}\label{cor:conj}
-For fixed $\Delta\ge3$, every graph of order $n$ and maximum degree at most $\Delta$ has $\Mo(G)\le\frac\Delta2n^2-\Omega(n\log n)$, and for infinitely many $n$ (the orders of the graphs in \cite[Theorem~1]{HPRW}) the maximum of $\Mo$ over such graphs is $\frac\Delta2n^2-\Theta(n\log n)$.
+For every fixed $\Delta\ge3$, the maximum Mostar index of a graph of order $n$ and maximum degree at most $\Delta$ is $\frac\Delta2n^2-\Theta(n\log n)$.
 \end{corollary}
 
-Corollary~\ref{cor:conj} proves the conjecture of \cite{HPRW} for these orders. We do not extend their construction to every order $n$; so for orders not covered by \cite[Theorem~1]{HPRW} only the upper bound is established here.
+Corollary~\ref{cor:conj} is the conjecture of \cite{HPRW}. The regular graphs of \cite[Theorem~1]{HPRW} are built from a tree by joining blocks of leaves to new vertices; their orders grow geometrically. Our graphs use the same idea for the individual pieces, but join pieces of several sizes along a path, which costs only $O(n\log n)$ and reaches every order.
 
 \section{Proof of Theorem~\ref{thm:main}}
 Throughout, $G$ is connected, $n=|V(G)|$, $m=|E(G)|$. For an edge $uv$ write $n_u,n_v,t$ for $n_u(uv),n_v(uv),t(uv)$; so $n_u+n_v+t=n$.
@@ -121,6 +127,94 @@ At most $1+\Delta\sum_{i=0}^{j-1}(\Delta-1)^i=1+\Delta\frac{(\Delta-1)^j-1}{\Del
 \emph{General case.} Let $C_1,\dots,C_k$ be the components, $n_i=|C_i|$, $n_1\ge n_2\ge\cdots$. Vertices outside a component are equidistant (at distance $\infty$) from the ends of an edge of that component, so $\Mo(G)=\sum_i\Mo(C_i)\le\frac\Delta2\sum_in_i^2-\sum_i\sigma_{\min}(C_i)$ by Theorem~\ref{thm:main}. If $n_1\le n-L$, then $\sum n_i^2\le n\,n_1\le n^2-nL$ and $\Mo(G)\le\frac\Delta2n^2-\frac\Delta2nL\le\frac\Delta2n^2-nL$. If $n_1>n-L$, then $\sum_{i\ge2}n_i^2\le L^2$, and the connected case applied to $C_1$ (with $n_1\ge n-L$, so $n_1L_1=(1-o(1))nL$ where $L_1=\log_{\Delta-1}n_1$) gives $\Mo(G)\le\frac\Delta2n^2-(1-o(1))nL+\frac\Delta2L^2$, and $L^2=o(nL)$.
 \end{proof}
 
+\section{Every order: proof of Theorem~\ref{thm:lower}}\label{sec:lower}
+Fix $\Delta\ge3$ and put $b=\Delta-1\ge2$.
+
+\subsection{The graphs}
+For $h\ge1$ let $T$ be the complete $b$-ary tree of depth $h$ with root $z$. Number its $b^h$ leaves $0,1,\dots,b^h-1$ from left to right and cut this sequence into \emph{blocks} of $\Delta=b+1$ consecutive leaves (the last block may be smaller). For each block $B$ add $b$ new vertices, the \emph{caps} of $B$, each adjacent to all leaves of $B$. Call the result $Q_h$. In $Q_h$ the root has degree $b$, the other vertices of $T$ have degree $\Delta$, and every cap has degree at most $\Delta$. All edges join consecutive \emph{levels} (depth in $T$; caps have level $h+1$), so $Q_h$ is bipartite and the level of a vertex is its distance from $z$. We have $|Q_1|=2\Delta-1$ and $|Q_{h+1}|\le b\,|Q_h|+1$.
+
+Given $n\ge 2\Delta$, put $p_h=|Q_h|+1$. Choose greedily the largest $h$ with $p_h\le R$, where $R$ is what is left of $n$ (at the start $R=n$), subtract $p_h$, and repeat while $R\ge p_1=2\Delta$. This gives $h_1\ge h_2\ge\dots\ge h_k$ and a remainder $r\le 2\Delta-1$ with $n=\sum_{i=1}^kp_{h_i}+r$. Since $p_{h+1}\le b\,p_h$, each value $h$ is used at most $b-1$ times, so $k\le(b-1)H$, where $H=h_1\le\log_bn$. Let $G$ consist of a path $z_1z_2\dots z_{k+r}$ and disjoint copies $Q^i$ of $Q_{h_i}$, $1\le i\le k$, with an edge from $z_i$ to the root of $Q^i$. Then $G$ is connected and bipartite, has order $n$ and maximum degree at most $\Delta$.
+
+The only vertices of degree smaller than $\Delta$ are path vertices and caps of the last block of a piece (the roots now have degree $\Delta$). Each of them misses at most $b$ neighbours, and each piece has at most $b$ such caps. Hence, with $m=|E(G)|$,
+\begin{equation}\label{eq:def}
+\Delta n-2m\le kb^2+(k+r)b=O_\Delta(\log n).
+\end{equation}
+As $G$ is bipartite, $t(e)=0$ and $\delta(e)=2\min(n_u,n_v)$ for every edge $e=uv$. By \eqref{eq:mo} and \eqref{eq:def} it suffices to prove $S=\sum_e\delta(e)=O_\Delta(n\log n)$.
+
+\subsection{Reduction to one piece}
+The $k+r-1$ edges of the path contribute at most $(k+r-1)n$ to $S$. The edge $z_i$--root of $Q^i$ has $\delta\le 2|Q^i|$, so these edges contribute at most $2n$. Let $uv$ be an edge inside $Q^i$ with $v$ farther from the root of $Q^i$. Every vertex outside $Q^i$ reaches $u$ and $v$ through that root and so is closer to $u$. Hence $n_v(uv)$ is the same in $G$ as in $Q^i$, and $\delta(uv)\le 2n_v(uv)$. Therefore
+\begin{equation}\label{eq:S}
+S\le (k+r+1)\,n+2\sum_{i=1}^k\Phi(Q^i),\qquad \Phi(Q):=\sum_{uv\in E(Q),\ v \text{ farther from the root}}n_v(uv),
+\end{equation}
+where $n_v$ is computed in $Q$. It remains to show that $\Phi(Q_h)\le c_\Delta\,h\,|Q_h|$.
+
+\subsection{Distances in a piece}
+From now on $Q=Q_h$, $d$ is the distance in $Q$ and $d_T$ the distance in $T$. A shortest path between two vertices of $T$ consists of paths of $T$ separated by \emph{jumps} $a\,g\,a'$, where $a\ne a'$ are leaves of one block and $g$ is a cap of it. For two leaves $a,a'$ let their \emph{height} $\mathrm{ht}(a,a')$ be $h$ minus the level of their lowest common ancestor; thus $d_T(a,a')=2\,\mathrm{ht}(a,a')$ and $\mathrm{ht}(a,a'')\le\max\{\mathrm{ht}(a,a'),\mathrm{ht}(a',a'')\}$.
+
+\begin{lemma}\label{lem:jump}
+For all $x,y\in V(T)$ some shortest $x$--$y$ path in $Q$ uses at most one jump.
+\end{lemma}
+\begin{proof}
+Take a shortest $x$--$y$ path with the fewest jumps and suppose it has two consecutive jumps $a_1\to a_2$ and $a_3\to a_4$, with a path of $T$ from $a_2$ to $a_3$ between them. This part has length $4+2m$, where $m=\mathrm{ht}(a_2,a_3)$. It suffices to find an $a_1$--$a_4$ walk with at most one jump and length at most $4+2m$. Let $H_1=\mathrm{ht}(a_1,a_2)\ge1$ and $H_2=\mathrm{ht}(a_3,a_4)\ge1$.
+
+If $a_2,a_3$ lie in the same block, then $a_1,a_4$ lie in it too, and at most one jump (length $\le2$) joins them.
+
+So let $a_1,a_2\in B_1$ and $a_3,a_4\in B_2$ with $B_1\ne B_2$; then $m\ge1$. If $H_2\le m+1$, then $\mathrm{ht}(a_2,a_4)\le m+1$, so jumping $a_1\to a_2$ and following $T$ to $a_4$ has length at most $2+2(m+1)$. The case $H_1\le m+1$ is symmetric.
+
+Finally let $H_1,H_2\ge m+2$; we show that this is impossible. By reversing the path if necessary, $B_1$ lies to the left of $B_2$. The leaves below a vertex of $T$ of level $h-s$ are the integers of an interval $[jb^s,(j+1)b^s)$. Since $a_1,a_2$ are not below a common vertex of level $h-m-1$, there is a multiple $\beta_1$ of $b^{m+1}$ with $\min(a_1,a_2)<\beta_1\le\max(a_1,a_2)$; similarly $\beta_2$ for $a_3,a_4$. As the blocks are disjoint intervals, $\beta_1\le\max B_1<\beta_2$, whence $\beta_2-\beta_1\ge b^{m+1}$. On the other hand, a block has at most $b+1$ leaves, so $\beta_1-a_2\ge\beta_1-\max B_1\ge -(b-1)$ and $a_3-\beta_2\ge\min B_2-\max B_2\ge-b$; and $a_3-a_2\le b^m-1$. Hence
+\[ b^{m+1}\le\beta_2-\beta_1=(a_3-a_2)-(a_3-\beta_2)-(\beta_1-a_2)\le b^m+2b-2, \]
+that is, $b^m(b-1)\le 2(b-1)$. So $b=2$, $m=1$, and $a_2=2j$, $a_3=2j+1$ for some $j$. Then $B_1$ ends at $2j$ and $B_2$ starts at $2j+1$, so $\beta_1\in\{2j-1,2j\}$ and $\beta_2\in\{2j+2,2j+3\}$ (blocks have at most three leaves). Both are multiples of $4$ and $\beta_2-\beta_1\ge4$, so $(\beta_1,\beta_2)=(2j-1,2j+3)$, two odd numbers. Contradiction.
+\end{proof}
+
+\subsection{Tree edges}
+For $x\in V(T)\setminus\{z\}$ with parent $q$ let $W(x)=\{w\in V(Q):d(w,x)<d(w,q)\}$, $N(x)=|W(x)|=n_x(qx)$ and $N_T(x)=|W(x)\cap V(T)|$. Let $T_x$ be the set of descendants of $x$ (including $x$).
+
+\begin{lemma}\label{lem:caps}
+$N(x)\le\Delta\,N_T(x)$.
+\end{lemma}
+\begin{proof}
+Let $g\in W(x)$ be a cap of the block $B$, and let $a\in B$ minimise $d(a,x)$. Then $d(a,x)=d(g,x)-1<d(g,q)-1\le d(a,q)$, so $a\in W(x)$. Thus every cap in $W(x)$ has a neighbour among the leaves in $W(x)$, and a leaf is adjacent to only $b$ caps.
+\end{proof}
+
+Let $\tau(s)=(b^{s+1}-1)/(b-1)$ be the order of the complete $b$-ary tree of depth $s$, with $\tau(s)=0$ for $s<0$; note $\tau(s)\le 2b^s$.
+
+\begin{lemma}\label{lem:NT}
+Let $x$ have level $\ell$ and let $A_x$ be the set of leaves outside $T_x$ that lie in a block with a leaf of $T_x$. Then
+\[ N_T(x)\le|T_x|+\sum_{a'\in A_x}\tau\bigl(\ell-2-c(x,a')\bigr), \]
+where $c(x,a')$ is the level of the lowest common ancestor of $x$ and $a'$.
+\end{lemma}
+\begin{proof}
+Let $w\in W(x)\cap V(T)$, $w\notin T_x$, and take a shortest $x$--$w$ path as in Lemma~\ref{lem:jump}. It avoids the parent $q$ of $x$, since $d(w,x)<d(w,q)$. The path of $T$ from $x$ to $w$ uses $q$, so our path has a jump $a\to a'$, with the part from $x$ to $a$ in $T$ and avoiding $q$; hence $a\in T_x$. If $a'$ were in $T_x$, the path of $T$ from $x$ to $a'$ (length $h-\ell$) would be shorter than the route via $a$ (length at least $h-\ell+2$). So $a'\in A_x$ and $d(w,x)=h-\ell+2+d_T(a',w)$. Since $d(w,q)=d(w,x)+1$ and $d(w,q)\le d_T(w,q)$,
+\[ d_T(w,q)-d_T(w,a')\ge h-\ell+3. \]
+Let $k$ and $j$ be the levels of the lowest common ancestors of $w,q$ and of $w,a'$, and let $\lambda$ be the level of $w$. Then $d_T(w,q)=\lambda+(\ell-1)-2k$ and $d_T(w,a')=\lambda+h-2j$, so $j-k\ge h-\ell+2$. In particular $j>k$, which implies that the lowest common ancestor of $a'$ and $q$ has level $k$; as $a'\notin T_x$, this is $c=c(x,a')$. So $j\ge h-\ell+2+c$: the vertex $w$ lies below the ancestor of $a'$ of level $h-\ell+2+c$, and there are at most $\tau(\ell-2-c)$ such vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:sumN}
+$\sum_{x\ne z}N_T(x)\le(4\Delta+1)\,h\,|T|$.
+\end{lemma}
+\begin{proof}
+First, $\sum_{x\ne z}|T_x|$ is the sum of the levels of the vertices of $T$, at most $h|T|$. For the second term of Lemma~\ref{lem:NT}, group the pairs $(x,a')$ by the block $B$ that contains $a'$ and a leaf of $T_x$. Let $y_B$ be the lowest common ancestor of the leaves of $B$ and $c_B$ its level. Since $T_x$ contains some but not all leaves of $B$, $x$ is a proper descendant of $y_B$, and $c(x,a')\ge c_B$. On each level there are at most $b+1$ such $x$, each with at most $b$ leaves $a'\in B\setminus T_x$. So $B$ contributes at most
+\[ (b+1)\,b\sum_{\ell\le h}\tau(\ell-2-c_B)\le (b+1)\,b\cdot4b^{\,h-2-c_B}=4(b+1)\,b^{\,h-1-c_B} \]
+(and nothing if $c_B=h-1$). A block with $c_B=c$ has leaves below two different children of $y_B$, so it straddles one of the $b-1$ boundaries between consecutive children of a vertex of level $c$; hence there are at most $(b-1)b^c\le b^{c+1}$ such blocks. Summing over $c=0,\dots,h-1$ gives at most $4(b+1)hb^h\le4\Delta h|T|$.
+\end{proof}
+
+\subsection{Cap edges, and the end of the proof}
+\begin{lemma}\label{lem:capedge}
+Let $g$ be a cap and $a$ a leaf of the block $B$, and let $X_B$ be the set of proper descendants $x$ of $y_B$ with $T_x\cap B\ne\emptyset$. Then $n_g(ag)\le 1+\sum_{x\in X_B}N(x)$.
+\end{lemma}
+\begin{proof}
+Let $w\ne g$ with $d(w,g)<d(w,a)$. A shortest $w$--$g$ path ends with $a'g$ for some $a'\in B$, and $d(w,a')=d(w,g)-1\le d(w,a)-2$. Let $y$ be the lowest common ancestor of $a$ and $a'$, and $y=x_0,x_1,\dots,x_s=a'$ the path of $T$, where $d_T(y,a)=s$. If $d(w,x_i)=d(w,x_{i-1})+1$ held for all $i$, then $d(w,a')=d(w,y)+s\ge d(w,a)$. So, as $Q$ is bipartite, $d(w,x_i)=d(w,x_{i-1})-1$ for some $i$, that is, $w\in W(x_i)$; and $x_i\in X_B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+By Lemmas~\ref{lem:caps} and~\ref{lem:sumN}, $\Sigma:=\sum_{x\ne z}N(x)\le\Delta(4\Delta+1)\,h\,|T|$; this is the contribution of the tree edges to $\Phi(Q)$. There are $b\cdot b^h$ cap edges, at most $(b+1)b=\Delta(\Delta-1)$ in each block. A vertex $x$ belongs to $X_B$ only if $T_x$ contains some but not all leaves of $B$; since the leaves of $T_x$ are consecutive, this happens for at most two blocks. Hence, by Lemma~\ref{lem:capedge}, the cap edges contribute at most $b\cdot b^h+2\Delta(\Delta-1)\Sigma$. Consequently
+\[ \Phi(Q_h)\le(2\Delta^2-2\Delta+1)\,\Sigma+b^{h+1}\le c_\Delta\,h\,|Q_h|,\qquad c_\Delta=(2\Delta^2-2\Delta+1)\,\Delta(4\Delta+1)+\Delta. \]
+Now \eqref{eq:S} gives $S\le(k+r+1)\,n+2c_\Delta H\sum_i|Q^i|\le(k+r+1+2c_\Delta H)\,n$. Here $H\le\log_{\Delta-1}n$, $k\le(\Delta-2)H$ and $r\le2\Delta-1$, so $S=O_\Delta(n\log n)$. By \eqref{eq:mo} and \eqref{eq:def},
+\[ \Mo(G)=nm-S\ge\frac\Delta2n^2-\frac{n}{2}\bigl(kb^2+(k+r)b\bigr)-S=\frac{\Delta}{2}n^2-O_\Delta(n\log n).\qedhere \]
+\end{proof}
+
+\noindent\textbf{Computer check (COMPUTED).} For $\Delta=3,4,5$ and every $n$ with $2\Delta\le n\le1500$ we built $G$ and computed $\Mo(G)$ exactly by two independent programs, one from the definition and one from Lemma~\ref{lem:sigma}; they agree, and the largest value of $\bigl(\frac\Delta2n^2-\Mo(G)\bigr)/(n\log_2n)$ was $7.31$, $10.43$ and $16.17$, respectively. Lemmas~\ref{lem:jump}--\ref{lem:capedge} and the bound on $\Phi$ were checked exhaustively on the pieces $Q_h$ with $\Delta\le7$ and up to $2185$ vertices. The constant $C_\Delta$ given by the proof is far from optimal.
+
 \section{Remarks and a conjecture}
 \begin{remark}[Trees]
 For a tree $T$ every edge has $t=0$ and $\delta(e)=2\min(n_u,n_v)$, and $\sum_e\min(n_u,n_v)=\min_x\sigma(x)$ (the sum of the distances to a centroid). Hence $\Mo(T)=n(n-1)-2\min_x\sigma(x)$ for every tree $T$ of order $n$. So the constant $1$ in Theorem~\ref{thm:main} cannot be replaced by anything larger than $2$.
@@ -133,7 +227,7 @@ Every connected graph $G$ with $n$ vertices and $m$ edges satisfies $\Mo(G)\le n
 \noindent\textbf{Computational evidence (COMPUTED, not proved).} We checked Conjecture~\ref{conj:two} on all connected graphs with at most $9$ vertices (generated with \texttt{geng}); the smallest value of $\bigl(nm-\Mo(G)\bigr)/\min_x\sigma(x)$ is exactly $2$ (attained by trees), on about $2.7\times10^5$ graphs. It also held on $6\times10^4$ random connected graphs of order up to $36$, and a hill-climbing search for a counterexample on graphs of order $10$ to $24$ never went below $2$. Theorem~\ref{thm:main} itself was additionally checked on about $1.9\times10^6$ graphs, together with each intermediate inequality of its proof. If Conjecture~\ref{conj:two} holds, the constant $1-o(1)$ in Corollary~\ref{cor:degree} improves to $2-o(1)$. For our reconstruction of the graphs $G_H$ of \cite[Theorem~1]{HPRW} (regular, with the orders stated there) we computed $(nm-\Mo)/\min_x\sigma\approx 8.7,\ 16.5,\ 27$ for $\Delta=3,4,5$ (largest orders $2046,2186,2730$), so the exact constant in front of $n\log_{\Delta-1}n$ is still open.
 
 \section*{Declaration of AI use}
-During the preparation of this work the author used Claude (Anthropic) to search the literature, to test inequalities by computer and to draft the text. The author reviewed and edited the content and takes full responsibility for it.
+During the preparation of this work the author used Claude (Anthropic) to search the literature, to help find and check the constructions and proofs, to test them by computer and to draft the text. The author reviewed and edited the content and takes full responsibility for it.
 
 \begin{thebibliography}{9}
 \bibitem{HPRW} M.~A.~Henning, J.~Pardey, D.~Rautenbach, F.~Werner, Mostar index and bounded maximum degree, \emph{Discrete Optimization} 2024, \texttt{doi:10.1016/j.disopt.2024.100861}; arXiv:2306.09089.

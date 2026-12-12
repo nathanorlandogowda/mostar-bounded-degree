@@ -1,0 +1,7 @@
+  n=250 pieces=[3, 2, 2, 1, 1, 1] r=6 Mo=130600 D(n)/(n log2 n)=12.880
+  n=500 pieces=[3, 3, 3, 2, 2, 1] r=0 Mo=571768 D(n)/(n log2 n)=11.874
+  n=750 pieces=[4, 3, 2, 1, 1] r=4 Mo=1307568 D(n)/(n log2 n)=13.777
+  n=1000 pieces=[4, 3, 3, 3, 1, 1, 1] r=6 Mo=2367512 D(n)/(n log2 n)=13.294
+  n=1250 pieces=[4, 4, 3, 1] r=2 Mo=3738432 D(n)/(n log2 n)=13.050
+  n=1500 pieces=[4, 4, 3, 3, 2, 2, 2, 1] r=0 Mo=5391788 D(n)/(n log2 n)=14.736
+Delta=5 n=10..1500: 1491 graphs, failures=0, max D(n)/(n log2 n)=16.164 at n=1233, max degree-deficiency/log2 n=12.61
